@@ -1,0 +1,8 @@
+{
+  "name": "安柱校園網 CNEC Campus Social",
+  "description": "專為中華傳道會安柱中學量身打造的校園社交與學習管理平台，結合 Instagram 核心社交、AI 智能審查匿名留言板、模擬學校電郵以及師生功課管理系統。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

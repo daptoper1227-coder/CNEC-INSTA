@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  /* Custom School Colors for CNEC Christian College - Bold Typography Mapping */
+  --color-school-green-50: #eff6ff;  /* Blue 50 */
+  --color-school-green-100: #dbeafe; /* Blue 100 */
+  --color-school-green-600: #2563eb; /* Blue 600 */
+  --color-school-green-700: #1d4ed8; /* Blue 700 */
+  --color-school-green-800: #1e40af; /* Blue 800 */
+  --color-school-green-950: #0f172a; /* Slate 900 */
+  
+  --color-school-gold-400: #facc15;  /* Yellow 400 */
+  --color-school-gold-500: #eab308;  /* Yellow 500 */
+  --color-school-gold-600: #ca8a04;  /* Yellow 600 */
+}
+
+@layer base {
+  body {
+    background-color: #f6f8fc;
+    color: #0f172a;
+    font-family: var(--font-sans);
+  }
+}
+
+/* ==========================================
+   CSS (視覺改造 - iOS 26 Liquid Glass & 極致圓潤)
+   ========================================== */
+
+/* 1. iOS 26 "Liquid Glass" 毛玻璃/流動液態半透明效果 */
+.liquid-glass-glass {
+  /* 藉由高等級的模糊屬性，讓其後方的內容呈現柔和渲染的霧面質感，完美體現玻璃的流動性 */
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  
+  /* 半透明背景，白底配上 0.45 的不透明度，使層級既能透光，同時維持可讀性 */
+  background: rgba(255, 255, 255, 0.45);
+  
+  /* 微弱極細的高光邊框 (1px 白色半透明)，能塑造出真實玻璃邊緣的折射光澤 */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  
+  /* 搭配極其蓬鬆、向外擴散的乳白色及柔灰色陰影，讓整片玻璃仿佛擺脫重力、懸浮在空中 */
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+}
+
+/* 2. 暗黑模式下的 "Liquid Glass" 毛玻璃效果 */
+.dark .liquid-glass-glass {
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  
+  /* 使用帶有深空藍黑底色（Slate 950）之半透明，並降低透明度，完美隱入背景 */
+  background: rgba(15, 23, 42, 0.45);
+  
+  /* 深色高光邊框，使用微透明藍灰色，模擬液體邊緣在暗處的微弱反光 */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 3. 大頭貼與限時動態圓形頭像 - 「液態球/光譜流動圈」質感 */
+.liquid-avatar-sphere {
+  border-radius: 9999px !important;
+  position: relative;
+  display: inline-block;
+  
+  /* 融合「淡粉紅」與「淡蔚藍」的液態高感光彩色邊框，營造液態漸變反光效果 */
+  background: linear-gradient(135deg, #a5b4fc 0%, #3b82f6 50%, #f472b6 100%);
+  padding: 2.5px; /* 為漸變保留空間 */
+  
+  /* 增加極具流動感的多重霓虹外擴光暈 shadow，讓圓形大頭貼看起來像浮在空中的自發光液態球體 */
+  box-shadow: 
+    0 10px 24px -6px rgba(59, 130, 246, 0.28),
+    0 4px 12px -2px rgba(244, 114, 182, 0.18);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 懸停時的交互動畫：流體外擴與光環微弱轉動感 */
+.liquid-avatar-sphere:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 
+    0 14px 28px -4px rgba(59, 130, 246, 0.38),
+    0 6px 16px 0 rgba(244, 114, 182, 0.28);
+}
+
+/* 對頭像內部圖像施加純圓限制，並留出一絲內嵌高光間隙 (border) */
+.liquid-avatar-sphere img {
+  border-radius: 9999px !important;
+  border: 2px solid #ffffff;
+}
+.dark .liquid-avatar-sphere img {
+  border: 2px solid #0f172a;
+}
+
+/* 4. 極致圓潤卡片元件 - 將角圓潤化至極限 28px 至 32px */
+.liquid-rounded-card {
+  /* 摒棄傳統 Instagram 的硬直角，卡片與容器全面升級為 28px 的高柔和圓弧，呈現無比平滑、親切、高階的空氣感 */
+  border-radius: 28px !important;
+  
+  /* 同步配合極輕且長距離擴散的液態柔和陰影，消除四角硬邊界 */
+  box-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  background-color: #ffffff;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .liquid-rounded-card {
+  border-radius: 28px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(15, 23, 42, 0.6);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.4);
+}
+
+/* 5. 懸浮導覽列及控制按鈕 - 去除硬邊界與注入液化高光 */
+.liquid-floating-nav {
+  /* 高階圓角，將導覽控制元件以「膠囊狀」或大圓孤包裹 */
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  /* 懸浮投影，塑造完全離地的「島嶼」漂浮視覺 */
+  box-shadow: 
+    0 10px 30px -8px rgba(15, 23, 42, 0.06),
+    0 1px 3px 0 rgba(0, 0, 0, 0.02);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .liquid-floating-nav {
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 
+    0 12px 36px -10px rgba(0, 0, 0, 0.3),
+    0 1px 4px 0 rgba(0, 0, 0, 0.15);
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* 6. 液化控制按鈕 (Liquid Glass Buttons) */
+.liquid-btn {
+  border-radius: 9999px !important; /* 精緻長形膠囊 pill 狀 */
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px -3px rgba(37, 99, 235, 0.25);
+}
+
+.liquid-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.4);
+}
+
+/* 7. 超圓滑輸入框 (Liquid Input Slots) */
+.liquid-input {
+  border-radius: 20px !important;
+  transition: all 0.3s ease;
+  background: rgba(241, 245, 249, 0.6);
+}
+.liquid-input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.dark .liquid-input {
+  background: rgba(30, 41, 59, 0.5);
+}
+.dark .liquid-input:focus {
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+}
